@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nayradev.co - Freelance Website Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d5bff;
+            --primary-dark: #1a47e0;
+            --secondary: #ff6b6b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+            --bronze: #cd7f32;
+            --diamond: #b9f2ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 18px 0;
+            transition: var(--transition);
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        header.scrolled {
+            padding: 12px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.4rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 80px;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e3e9ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(45, 91, 255, 0.1) 0%, rgba(255, 107, 107, 0.1) 100%);
+            top: -250px;
+            right: -150px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(45, 91, 255, 0.1) 0%, rgba(255, 107, 107, 0.1) 100%);
+            bottom: -150px;
+            left: -80px;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 550px;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .hero-text h1 span {
+            color: var(--primary);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            max-width: 90%;
+            border-radius: 16px;
+            box-shadow: var(--shadow-hover);
+            transform: perspective(1000px) rotateY(-10deg);
+            transition: var(--transition);
+        }
+
+        .hero-image img:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        /* Services Section */
+        .services {
+            background-color: var(--light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            top: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-card:hover::before {
+            height: 100%;
+            opacity: 0.05;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 18px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            color: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            background-color: white;
+        }
+
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .filter-btn {
+            padding: 8px 18px;
+            background-color: var(--light);
+            border: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+        }
+
+        .portfolio-overlay h3 {
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .portfolio-overlay p {
+            color: var(--gray-light);
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        /* Pricing Section - OPTIMIZED */
+        .pricing {
+            background-color: var(--light);
+            padding: 70px 0;
+        }
+
+        .pricing-intro {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 40px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .pricing-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .pricing-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .pricing-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+        }
+
+        .pricing-header {
+            padding: 22px;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .pricing-title {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .pricing-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .pricing-period {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .pricing-features {
+            padding: 0 22px;
+            flex-grow: 1;
+        }
+
+        .pricing-features ul {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .pricing-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--gray-light);
+            position: relative;
+            padding-left: 28px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li i {
+            position: absolute;
+            left: 0;
+            top: 9px;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .pricing-features li.disabled {
+            color: #94a3b8;
+        }
+
+        .pricing-features li.disabled i {
+            color: #94a3b8;
+        }
+
+        .pricing-cta {
+            padding: 0 22px 22px;
+            text-align: center;
+        }
+
+        .pricing-cta .btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 0.95rem;
+        }
+
+        .pricing-note {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-style: italic;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: white;
+        }
+
+        .testimonials-slider {
+            max-width: 750px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial {
+            background-color: var(--light);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin: 0 15px;
+            transition: var(--transition);
+        }
+
+        .testimonial-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 18px;
+            border: 3px solid var(--primary);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 18px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .testimonial-role {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--light);
+        }
+
+        .contact-content {
+            display: flex;
+            gap: 40px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h2 {
+            font-size: 1.8rem;
+            margin-bottom: 18px;
+        }
+
+        .contact-info p {
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+
+        .contact-details {
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form {
+            flex: 1;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(45, 91, 255, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.2rem;
+            margin-bottom: 18px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            width: 35px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-col p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .social-link {
+            width: 38px;
+            height: 38px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1100px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .pricing-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-content, .contact-content {
+                flex-direction: column;
+            }
+
+            .hero-text, .contact-info, .contact-form {
+                max-width: 100%;
+            }
+
+            .hero-text {
+                margin-bottom: 40px;
+                text-align: center;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .pricing-card.popular {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                position: relative;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 75px);
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 40px;
+                transition: var(--transition);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                margin: 12px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero {
+                padding: 140px 0 60px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title p {
+                font-size: 0.95rem;
+            }
+
+            .pricing-row {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .pricing {
+                padding: 60px 0;
+            }
+            
+            .pricing-header {
+                padding: 20px;
+            }
+            
+            .pricing-features {
+                padding: 0 20px;
+            }
+            
+            .pricing-cta {
+                padding: 0 20px 20px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial {
+                padding: 25px 20px;
+            }
+            
+            .contact-form {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                padding: 130px 0 50px;
+            }
+
+            .hero-text h1 {
+                font-size: 1.9rem;
+            }
+            
+            .hero-text p {
+                font-size: 1rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            
+            .hero-btns .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .service-card, .testimonial, .contact-form {
+                padding: 25px 20px;
+            }
+            
+            .pricing-price {
+                font-size: 1.8rem;
+            }
+            
+            .pricing-title {
+                font-size: 1.2rem;
+            }
+            
+            .pricing-features li {
+                font-size: 0.85rem;
+                padding-left: 25px;
+            }
+            
+            .pricing-features li i {
+                font-size: 0.85rem;
+                top: 8px;
+            }
+            
+            .contact-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .hero-text h1 {
+                font-size: 1.7rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+            
+            .pricing-price {
+                font-size: 1.6rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Nayra<span>dev</span>.co</a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Layanan</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#pricing">Paket Harga</a></li>
+                    <li><a href="#testimonials">Testimoni</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <h1>Membangun Website <span>Profesional</span> untuk Bisnis Anda</h1>
+                    <p>Saya adalah freelancer website developer dengan pengalaman 5+ tahun dalam menciptakan website yang menarik, responsif, dan berkinerja tinggi untuk berbagai jenis bisnis.</p>
+                    <div class="hero-btns">
+                        <a href="#portfolio" class="btn">Lihat Portfolio</a>
+                        <a href="#contact" class="btn btn-secondary">Hubungi Saya</a>
+                    </div>
+                </div>
+                <div class="hero-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Web Development">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Layanan Saya</h2>
+                <p>Berbagai layanan pembuatan website yang saya tawarkan untuk kebutuhan bisnis Anda</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Website Development</h3>
+                    <p>Pembuatan website custom dari nol sesuai kebutuhan bisnis Anda dengan teknologi terkini dan performa optimal.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>E-Commerce Website</h3>
+                    <p>Membangun toko online yang lengkap dengan sistem pembayaran, manajemen produk, dan dashboard admin.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>UI/UX Design</h3>
+                    <p>Desain antarmuka yang menarik dan pengalaman pengguna yang optimal untuk meningkatkan engagement.</p>
+                </div>
+                <div class="service-card fade-in">
+    <div class="service-icon">
+        <i class="fas fa-mobile-alt"></i>
+    </div>
+    <h3>Apps Builder Platform</h3>
+    <p>Platform drag-and-drop untuk membuat aplikasi tanpa coding, cocok untuk bisnis yang ingin memiliki aplikasi mobile dengan cepat.</p>
+</div>
+<div class="service-card fade-in">
+    <div class="service-icon">
+        <i class="fas fa-desktop"></i>
+    </div>
+    <h3>Windows & Android Apps</h3>
+    <p>Pengembangan aplikasi native untuk Windows dan Android dengan performa optimal dan integrasi sistem operasi.</p>
+</div>
+<div class="service-card fade-in">
+    <div class="service-icon">
+        <i class="fas fa-vr-cardboard"></i>
+    </div>
+    <h3>AR & VR Applications</h3>
+    <p>Pembuatan aplikasi Augmented Reality dan Virtual Reality untuk edukasi, bisnis, dan pengalaman imersif lainnya.</p>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Portfolio Saya</h2>
+                <p>Beberapa project website yang telah saya selesaikan untuk berbagai klien</p>
+            </div>
+            <div class="portfolio-filter fade-in">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="ecommerce">E-Commerce</button>
+                <button class="filter-btn" data-filter="corporate">Corporate</button>
+                <button class="filter-btn" data-filter="portfolio">Portfolio</button>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item fade-in" data-category="ecommerce">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="E-Commerce Project" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Toko Online Fashion</h3>
+                        <p>Website e-commerce dengan sistem inventory, pembayaran, dan dashboard admin</p>
+                        <a href="#" class="btn btn-secondary">Lihat Detail</a>
+                    </div>
+                </div>
+                <div class="portfolio-item fade-in" data-category="corporate">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1115&q=80" alt="Corporate Website" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Website Perusahaan</h3>
+                        <p>Website corporate dengan sistem blog, galeri, dan halaman profil perusahaan</p>
+                        <a href="#" class="btn btn-secondary">Lihat Detail</a>
+                    </div>
+                </div>
+                <div class="portfolio-item fade-in" data-category="portfolio">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Portfolio Website" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Website Portfolio Fotografer</h3>
+                        <p>Website portfolio dengan galeri foto yang menarik dan sistem kontak</p>
+                        <a href="#" class="btn btn-secondary">Lihat Detail</a>
+                    </div>
+                </div>
+                <div class="portfolio-item fade-in" data-category="ecommerce">
+                    <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="E-Commerce Project" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Marketplace UMKM</h3>
+                        <p>Platform marketplace untuk produk lokal dengan sistem multi-vendor</p>
+                        <a href="#" class="btn btn-secondary">Lihat Detail</a>
+                    </div>
+                </div>
+                <div class="portfolio-item fade-in" data-category="corporate">
+                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80" alt="Corporate Website" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Website Startup Tech</h3>
+                        <p>Website perusahaan teknologi dengan landing page yang konversi tinggi</p>
+                        <a href="#" class="btn btn-secondary">Lihat Detail</a>
+                    </div>
+                </div>
+                <div class="portfolio-item fade-in" data-category="portfolio">
+                    <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Portfolio Website" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Website Personal Branding</h3>
+                        <p>Website untuk konsultan dengan blog integrasi dan sistem appointment</p>
+                        <a href="#" class="btn btn-secondary">Lihat Detail</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section - OPTIMIZED -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Paket Harga</h2>
+                <p>Berbagai pilihan paket pembuatan website sesuai kebutuhan dan budget Anda</p>
+            </div>
+            
+            <div class="pricing-intro fade-in">
+                <p>Setiap paket termasuk desain responsif, optimasi SEO dasar, dan dukungan teknis 1 bulan. Pilih paket yang sesuai dengan kebutuhan bisnis Anda atau konsultasikan untuk kebutuhan khusus.</p>
+            </div>
+            
+            <div class="pricing-container">
+                <!-- Row 1: Basic, Standard, Professional -->
+                <div class="pricing-row">
+                    <!-- Paket Basic -->
+                    <div class="pricing-card fade-in">
+                        <div class="pricing-header">
+                            <h3 class="pricing-title">Paket Basic</h3>
+                            <div class="pricing-price">Rp 200.000</div>
+                            <p class="pricing-period">Website statis sederhana</p>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Website 1-3 halaman</li>
+                                <li><i class="fas fa-check"></i> Desain responsif</li>
+                                <li><i class="fas fa-check"></i> Form kontak sederhana</li>
+                                <li><i class="fas fa-check"></i> Optimasi SEO dasar</li>
+                                <li class="disabled"><i class="fas fa-times"></i> Admin Panel</li>
+                                <li class="disabled"><i class="fas fa-times"></i> Database</li>
+                                <li class="disabled"><i class="fas fa-times"></i> Firebase</li>
+                                <li class="disabled"><i class="fas fa-times"></i> Fitur AI</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-cta">
+                            <a href="#contact" class="btn btn-secondary">Pesan Sekarang</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Paket Standard -->
+                    <div class="pricing-card fade-in popular">
+                        <div class="pricing-badge">POPULAR</div>
+                        <div class="pricing-header">
+                            <h3 class="pricing-title">Paket Standard</h3>
+                            <div class="pricing-price">Rp 399.000</div>
+                            <p class="pricing-period">Website dinamis + AI</p>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Website 5-10 halaman</li>
+                                <li><i class="fas fa-check"></i> Desain responsif premium</li>
+                                <li><i class="fas fa-check"></i> Sistem login/user</li>
+                                <li><i class="fas fa-check"></i> Admin Panel dasar</li>
+                                <li><i class="fas fa-check"></i> Firebase integration</li>
+                                <li><i class="fas fa-check"></i> Fitur AI sederhana</li>
+                                <li><i class="fas fa-check"></i> Three.js / AR support</li>
+                                <li><i class="fas fa-check"></i> ARKit compatibility</li>
+                                <li class="disabled"><i class="fas fa-times"></i> AI Teacher</li>
+                                <li class="disabled"><i class="fas fa-times"></i> Lite VR</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-cta">
+                            <a href="#contact" class="btn">Pesan Sekarang</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Paket Professional -->
+                    <div class="pricing-card fade-in">
+                        <div class="pricing-header">
+                            <h3 class="pricing-title">Paket Professional</h3>
+                            <div class="pricing-price">Rp 499.000</div>
+                            <p class="pricing-period">Website lengkap + fitur canggih</p>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Semua fitur Paket Standard</li>
+                                <li><i class="fas fa-check"></i> Admin Panel lengkap</li>
+                                <li><i class="fas fa-check"></i> AI Message & AI Teacher</li>
+                                <li><i class="fas fa-check"></i> Augmented Reality</li>
+                                <li><i class="fas fa-check"></i> Lite Virtual Reality</li>
+                                <li><i class="fas fa-check"></i> Aplikasi software keras</li>
+                                <li><i class="fas fa-check"></i> Simulasi super keras</li>
+                                <li><i class="fas fa-check"></i> Database lengkap</li>
+                                <li><i class="fas fa-check"></i> Fitur lanjutan lainnya</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-cta">
+                            <a href="#contact" class="btn btn-secondary">Pesan Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Row 2: Business & Ultimate -->
+                <div class="pricing-row">
+                    <!-- Paket Business -->
+                    <div class="pricing-card fade-in">
+                        <div class="pricing-header">
+                            <h3 class="pricing-title">Paket Business</h3>
+                            <div class="pricing-price">Rp 699.000</div>
+                            <p class="pricing-period">Website enterprise</p>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Semua fitur Professional</li>
+                                <li><i class="fas fa-check"></i> Panel admin tingkat lanjut</li>
+                                <li><i class="fas fa-check"></i> Manajemen konten lengkap</li>
+                                <li><i class="fas fa-check"></i> Multi-user dengan role</li>
+                                <li><i class="fas fa-check"></i> Analitik terintegrasi</li>
+                                <li><i class="fas fa-check"></i> Backup otomatis harian</li>
+                                <li><i class="fas fa-check"></i> Keamanan enterprise</li>
+                                <li><i class="fas fa-check"></i> Dukungan prioritas</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-cta">
+                            <a href="#contact" class="btn btn-secondary">Pesan Sekarang</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Paket Ultimate -->
+                    <div class="pricing-card fade-in">
+                        <div class="pricing-badge" style="background-color: var(--gold); color: var(--dark);">ULTIMATE</div>
+                        <div class="pricing-header">
+                            <h3 class="pricing-title">Paket Ultimate</h3>
+                            <div class="pricing-price">Rp 899.000</div>
+                            <p class="pricing-period">Full aplikasi PC & Android</p>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Semua fitur Business</li>
+                                <li><i class="fas fa-check"></i> Aplikasi Android native</li>
+                                <li><i class="fas fa-check"></i> Aplikasi desktop PC</li>
+                                <li><i class="fas fa-check"></i> Sinkronisasi real-time</li>
+                                <li><i class="fas fa-check"></i> Fitur offline mode</li>
+                                <li><i class="fas fa-check"></i> Push notification</li>
+                                <li><i class="fas fa-check"></i> Integrasi API eksternal</li>
+                                <li><i class="fas fa-check"></i> Dukungan teknis 6 bulan</li>
+                                <li><i class="fas fa-check"></i> Custom feature request</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-cta">
+                            <a href="#contact" class="btn" style="background-color: var(--gold); color: var(--dark);">Pesan Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pricing-note fade-in">
+                <p><strong>Note:</strong> Harga dapat berubah tergantung kompleksitas proyek. Semua paket termasuk source code, hak cipta, dan dokumentasi. Konsultasi gratis sebelum pemesanan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Testimoni Klien</h2>
+                <p>Apa kata klien-klien yang telah bekerja sama dengan saya</p>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial fade-in">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Client" class="testimonial-img">
+                    <p class="testimonial-text">"Sangat puas dengan hasil website yang dibuat Nayra. Proses pengerjaan cepat, komunikasi lancar, dan hasilnya sesuai ekspektasi. Website kami sekarang lebih profesional dan mudah diakses di berbagai perangkat."</p>
+                    <h4 class="testimonial-author">Sarah Wijaya</h4>
+                    <p class="testimonial-role">Pemilik Bisnis Fashion</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Hubungi Saya</h2>
+                <p>Siap membantu mewujudkan website impian untuk bisnis Anda</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info fade-in">
+                    <h2>Mari Bekerja Sama!</h2>
+                    <p>Jika Anda memiliki proyek website yang ingin dikembangkan, jangan ragu untuk menghubungi saya. Saya siap membantu mewujudkan visi digital Anda.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Lokasi</h4>
+                                <p>Jakarta, Indonesia</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>contact@nayradev.co</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Telepon</h4>
+                                <p>+62 812 3456 7890</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-dribbble"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form fade-in">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Nama Lengkap" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Alamat Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Subjek Pesan" required>
+                        </div>
+                        <div class="form-group">
+                            <select class="form-control" required>
+                                <option value="">Pilih Paket</option>
+                                <option value="basic">Paket Basic - Rp 200.000</option>
+                                <option value="standard">Paket Standard - Rp 399.000</option>
+                                <option value="professional">Paket Professional - Rp 499.000</option>
+                                <option value="business">Paket Business - Rp 699.000</option>
+                                <option value="ultimate">Paket Ultimate - Rp 899.000</option>
+                                <option value="custom">Paket Custom</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Pesan Anda" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Nayradev.co</h3>
+                    <p>Freelancer website developer profesional dengan pengalaman 5+ tahun dalam menciptakan website yang menarik, responsif, dan berkinerja tinggi.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Link Cepat</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Layanan</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#pricing">Paket Harga</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Layanan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Website Development</a></li>
+                        <li><a href="#">E-Commerce Website</a></li>
+                        <li><a href="#">UI/UX Design</a></li>
+                        <li><a href="#">Responsive Design</a></li>
+                        <li><a href="#">SEO Optimization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:contact@nayradev.co">contact@nayradev.co</a></li>
+                        <li><a href="tel:+6281234567890">+62 812 3456 7890</a></li>
+                        <li>Jakarta, Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Nayradev.co. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            });
+        });
+
+        // Portfolio Filter
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Fade In Animation on Scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        // Check on load and scroll
+        window.addEventListener('load', fadeInOnScroll);
+        window.addEventListener('scroll', fadeInOnScroll);
+
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Terima kasih! Pesan Anda telah berhasil dikirim. Saya akan menghubungi Anda segera.');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
